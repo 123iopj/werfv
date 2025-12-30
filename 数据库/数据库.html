@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧社区服务系统</title>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary: #1890FF;
+            --success: #52C41A;
+            --danger: #FF4D4F;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --gray: #8C8C8C;
+            --dark-gray: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 按钮样式（一致性原则） */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            min-width: 88px;
+            min-height: 44px; /* 适配老年用户 */
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: var(--white);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: var(--dark-gray);
+        }
+
+        .form-control {
+            width: 100%;
+            height: 44px; /* 适配老年用户 */
+            padding: 0 15px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        textarea.form-control {
+            height: auto;
+            min-height: 100px;
+            padding: 15px;
+            resize: vertical;
+        }
+
+        .form-error {
+            color: var(--danger);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* 登录页面样式 */
+        .login-page {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .login-left {
+            flex: 1;
+            background-color: var(--primary);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .login-slogan {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .login-desc {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .login-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background-color: var(--white);
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--dark-gray);
+        }
+
+        .login-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .login-link {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 标签页样式 */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #d9d9d9;
+            margin-bottom: 20px;
+        }
+
+        .tab-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--gray);
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-item.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* 卡片样式（邻里互动） */
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-tag {
+            background-color: var(--light-gray);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card-meta span {
+            margin-right: 15px;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .card-action {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+            color: var(--gray);
+            cursor: pointer;
+        }
+
+        .card-action i {
+            margin-right: 5px;
+        }
+
+        /* 账单样式 */
+        .bill-item {
+            background-color: var(--white);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .bill-item.overdue {
+            border-left-color: var(--danger);
+        }
+
+        .bill-item.paid {
+            border-left-color: var(--success);
+        }
+
+        .bill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .bill-label {
+            font-weight: bold;
+        }
+
+        .bill-amount {
+            font-size: 18px;
+            color: var(--danger);
+        }
+
+        .bill-overdue {
+            color: var(--danger);
+            font-size: 14px;
+        }
+
+        /* 响应式布局 */
+        @media (max-width: 768px) {
+            .login-page {
+                flex-direction: column;
+            }
+
+            .login-left {
+                padding: 20px;
+                min-height: 30vh;
+            }
+
+            .login-right {
+                padding: 20px;
+            }
+
+            .tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* 老年用户字体放大 */
+        .font-large {
+            font-size: 1.2em;
+        }
+
+        .font-larger {
+            font-size: 1.5em;
+        }
+
+        /* 加载状态 */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading i {
+            font-size: 24px;
+            color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 提示框 */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: var(--white);
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 9999;
+        }
+
+        .toast-success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast-error {
+            border-left: 4px solid var(--danger);
+        }
+
+        /* 模块容器（默认隐藏，通过JS切换） */
+        .module {
+            display: none;
+            padding: 20px 0;
+        }
+
+        .module.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<!-- 登录模块 -->
+<div id="loginModule" class="module active">
+    <div class="login-page">
+        <div class="login-left">
+            <div class="login-logo">
+                <i class="fas fa-home"></i>
+            </div>
+            <h2 class="login-slogan">智慧社区 · 便捷生活</h2>
+            <p class="login-desc">一站式社区服务平台，让生活更简单</p>
+        </div>
+        <div class="login-right">
+            <form id="loginForm" class="login-form">
+                <h3 class="login-title">用户登录</h3>
+
+                <div class="form-group">
+                    <label class="form-label" for="username">用户名/手机号</label>
+                    <input type="text" id="username" class="form-control" placeholder="请输入用户名或手机号">
+                    <div class="form-error" id="usernameError">请输入正确的用户名或手机号</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">密码</label>
+                    <input type="password" id="password" class="form-control" placeholder="请输入密码">
+                    <div class="form-error" id="passwordError">密码长度不少于6位</div>
+                </div>
+
+                <div class="login-actions">
+                    <label>
+                        <input type="checkbox" id="rememberPwd"> 记住密码
+                    </label>
+                    <a href="#" class="login-link" id="forgetPwd">忘记密码？</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">登录</button>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    还没有账号？<a href="#" class="login-link" id="goRegister">立即注册</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- 首页/主模块 -->
+<div id="homeModule" class="module">
+    <div class="container">
+        <!-- 顶部导航 -->
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0;">
+            <h2><i class="fas fa-home"></i> 智慧社区服务中心</h2>
+            <div>
+                <button class="btn" id="fontSizeBtn">
+                    <i class="fas fa-text-height"></i> 放大字体
+                </button>
+                <button class="btn btn-primary" id="logoutBtn">退出登录</button>
+            </div>
+        </div>
+
+        <!-- 功能标签页 -->
+        <div class="tabs">
+            <div class="tab-item active" data-target="repairModule">报修服务</div>
+            <div class="tab-item" data-target="paymentModule">缴费管理</div>
+            <div class="tab-item" data-target="interactionModule">邻里互动</div>
+            <div class="tab-item" data-target="profileModule">个人中心</div>
+        </div>
+
+        <!-- 报修服务模块 -->
+        <div id="repairModule" class="module active">
+            <div style="display: flex; margin-bottom: 20px; gap: 10px;">
+                <button class="btn btn-primary" id="showRepairForm">提交报修</button>
+                <button class="btn" id="showRepairRecords">报修记录</button>
+            </div>
+
+            <!-- 报修提交表单 -->
+            <div id="repairForm" class="card">
+                <h3 style="margin-bottom: 20px;">提交报修</h3>
+                <form id="repairSubmitForm">
+                    <div class="form-group">
+                        <label class="form-label" for="repairType">报修类型</label>
+                        <select id="repairType" class="form-control">
+                            <option value="">请选择报修类型</option>
+                            <option value="water">水电维修</option>
+                            <option value="appliance">家电维修</option>
+                            <option value="pipe">管道疏通</option>
+                            <option value="door">门窗维修</option>
+                            <option value="other">其他问题</option>
+                        </select>
+                        <div class="form-error" id="repairTypeError">请选择报修类型</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="repairDesc">问题描述</label>
+                        <textarea id="repairDesc" class="form-control" placeholder="请详细描述故障情况（不少于10字）"></textarea>
+                        <div class="form-error" id="repairDescError">问题描述不少于10字</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">上传照片</label>
+                        <input type="file" id="repairImages" accept="image/jpg,image/png" multiple>
+                        <p style="font-size: 14px; color: var(--gray); margin-top: 5px;">最多上传3张，单张不超过5MB</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="repairContact">联系方式</label>
+                        <input type="text" id="repairContact" class="form-control" placeholder="请输入联系电话">
+                        <div class="form-error" id="repairContactError">请输入正确的手机号</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">提交报修</button>
+                </form>
+            </div>
+
+            <!-- 报修记录列表（默认隐藏） -->
+            <div id="repairRecords" class="module">
+                <h3 style="margin-bottom: 20px;">报修记录</h3>
+                <div style="margin-bottom: 20px;">
+                    <select class="form-control" style="width: 200px; display: inline-block; margin-right: 10px;" id="repairStatusFilter">
+                        <option value="">全部状态</option>
+                        <option value="pending">待处理</option>
+                        <option value="processing">处理中</option>
+                        <option value="completed">已完成</option>
+                        <option value="cancelled">已取消</option>
+                    </select>
+                    <button class="btn btn-primary" id="filterRepair">筛选</button>
+                </div>
+
+                <div id="repairRecordsList">
+                    <!-- 报修记录通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 缴费管理模块 -->
+        <div id="paymentModule" class="module">
+            <div class="tabs">
+                <div class="tab-item active" data-target="unpaidBills">未缴费</div>
+                <div class="tab-item" data-target="paidBills">已缴费</div>
+                <div class="tab-item" data-target="overdueBills">已逾期</div>
+            </div>
+
+            <!-- 未缴费账单 -->
+            <div id="unpaidBills" class="module active">
+                <h3 style="margin-bottom: 20px;">未缴费账单</h3>
+                <div id="unpaidBillsList">
+                    <!-- 账单通过JS动态生成 -->
+                    <div class="bill-item">
+                        <div class="bill-info">
+                            <span class="bill-label">物业费</span>
+                            <span class="bill-amount">¥ 1200.00</span>
+                        </div>
+                        <div class="bill-info">
+                            <span>缴费周期：2025-01至2025-03</span>
+                            <span>截止日期：2025-03-31</span>
+                        </div>
+                        <button class="btn btn-primary payBtn" data-bill-id="1">立即缴费</button>
+                    </div>
+
+                    <div class="bill-item">
+                        <div class="bill-info">
+                            <span class="bill-label">车位费</span>
+                            <span class="bill-amount">¥ 300.00</span>
+                        </div>
+                        <div class="bill-info">
+                            <span>缴费周期：2025-01至2025-03</span>
+                            <span>截止日期：2025-03-31</span>
+                        </div>
+                        <button class="btn btn-primary payBtn" data-bill-id="2">立即缴费</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 已缴费账单 -->
+            <div id="paidBills" class="module">
+                <h3 style="margin-bottom: 20px;">已缴费账单</h3>
+                <div id="paidBillsList">
+                    <div class="bill-item paid">
+                        <div class="bill-info">
+                            <span class="bill-label">水费</span>
+                            <span class="bill-amount">¥ 85.00</span>
+                        </div>
+                        <div class="bill-info">
+                            <span>缴费周期：2025-02</span>
+                            <span>缴费时间：2025-03-05</span>
+                        </div>
+                        <button class="btn">下载凭证</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 已逾期账单 -->
+            <div id="overdueBills" class="module">
+                <h3 style="margin-bottom: 20px;">已逾期账单</h3>
+                <div id="overdueBillsList">
+                    <div class="bill-item overdue">
+                        <div class="bill-info">
+                            <span class="bill-label">电费</span>
+                            <span class="bill-amount">¥ 120.00</span>
+                        </div>
+                        <div class="bill-info">
+                            <span>缴费周期：2025-01</span>
+                            <span>截止日期：2025-02-28</span>
+                        </div>
+                        <div class="bill-overdue">已逾期15天，请尽快缴费</div>
+                        <button class="btn btn-danger payBtn" data-bill-id="3">立即缴费</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 邻里互动模块 -->
+        <div id="interactionModule" class="module">
+            <button class="btn btn-primary" id="publishInteractionBtn" style="margin-bottom: 20px;">发布互动</button>
+
+            <!-- 互动发布表单（默认隐藏） -->
+            <div id="interactionPublishForm" class="card module">
+                <h3 style="margin-bottom: 20px;">发布互动</h3>
+                <form id="interactionForm">
+                    <div class="form-group">
+                        <label class="form-label" for="interactionType">互动类型</label>
+                        <select id="interactionType" class="form-control">
+                            <option value="">请选择互动类型</option>
+                            <option value="unused">闲置物品转让</option>
+                            <option value="help">邻里求助</option>
+                            <option value="share">经验分享</option>
+                        </select>
+                        <div class="form-error" id="interactionTypeError">请选择互动类型</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="interactionTitle">标题</label>
+                        <input type="text" id="interactionTitle" class="form-control" placeholder="请输入标题（50字以内）">
+                        <div class="form-error" id="interactionTitleError">标题不能为空且不超过50字</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="interactionContent">内容</label>
+                        <textarea id="interactionContent" class="form-control" placeholder="请输入详细内容"></textarea>
+                        <div class="form-error" id="interactionContentError">内容不能为空</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">上传配图</label>
+                        <input type="file" id="interactionImages" accept="image/jpg,image/png" multiple>
+                        <p style="font-size: 14px; color: var(--gray); margin-top: 5px;">最多上传3张图片</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">发布</button>
+                </form>
+            </div>
+
+            <!-- 互动列表 -->
+            <div id="interactionList">
+                <!-- 互动卡片示例 -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-tag">闲置物品转让</span>
+                    </div>
+                    <h4 class="card-title">9成新冰箱转让</h4>
+                    <div class="card-meta">
+                        <span><i class="fas fa-user"></i> 张先生</span>
+                        <span><i class="fas fa-clock"></i> 2025-03-10</span>
+                    </div>
+                    <p>家用冰箱转让，使用2年，功能完好，价格可议，有意者联系。</p>
+                    <div class="card-actions">
+                        <div class="card-action">
+                            <i class="fas fa-comment"></i> 5条评论
+                        </div>
+                        <div class="card-action likeBtn" data-id="1">
+                            <i class="fas fa-thumbs-up"></i> 12个赞
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-tag">邻里求助</span>
+                    </div>
+                    <h4 class="card-title">求推荐靠谱的家电维修师傅</h4>
+                    <div class="card-meta">
+                        <span><i class="fas fa-user"></i> 李女士</span>
+                        <span><i class="fas fa-clock"></i> 2025-03-09</span>
+                    </div>
+                    <p>家里洗衣机坏了，求推荐靠谱的维修师傅，谢谢大家！</p>
+                    <div class="card-actions">
+                        <div class="card-action">
+                            <i class="fas fa-comment"></i> 8条评论
+                        </div>
+                        <div class="card-action likeBtn" data-id="2">
+                            <i class="fas fa-thumbs-up"></i> 8个赞
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 个人中心模块 -->
+        <div id="profileModule" class="module">
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">个人信息</h3>
+                <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                    <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--light-gray); margin-right: 20px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+                        <img id="avatarImg" src="" alt="头像" style="width: 100%; height: 100%; object-fit: cover;">
+                        <i class="fas fa-user" style="font-size: 40px; color: var(--gray);"></i>
+                    </div>
+                    <div>
+                        <h4 id="userName">未登录</h4>
+                        <p id="userPhone">138****1234</p>
+                        <button class="btn" id="editProfileBtn">编辑资料</button>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div>
+                        <h4>房屋信息</h4>
+                        <p id="houseInfo">未绑定房屋</p>
+                        <button class="btn" id="bindHouseBtn">绑定房屋</button>
+                    </div>
+
+                    <div>
+                        <h4>密码管理</h4>
+                        <button class="btn" id="changePwdBtn">修改密码</button>
+                    </div>
+
+                    <div>
+                        <h4>消息通知</h4>
+                        <button class="btn" id="viewMessagesBtn">查看消息</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 消息通知列表（默认隐藏） -->
+            <div id="messagesList" class="module card" style="margin-top: 20px;">
+                <h3 style="margin-bottom: 20px;">消息通知</h3>
+                <div class="tabs">
+                    <div class="tab-item active" data-target="systemMessages">系统通知</div>
+                    <div class="tab-item" data-target="repairMessages">报修通知</div>
+                    <div class="tab-item" data-target="paymentMessages">缴费通知</div>
+                </div>
+
+                <div id="systemMessages" class="module active">
+                    <div class="card" style="border: none; box-shadow: none;">
+                        <div style="border-bottom: 1px solid var(--light-gray); padding: 10px 0;">
+                            <h4 style="margin-bottom: 5px;">社区春季活动通知 <span style="color: var(--danger); font-size: 12px;">未读</span></h4>
+                            <p style="font-size: 14px; color: var(--gray);">2025-03-01</p>
+                            <p>社区将于3月15日举办春季游园活动，欢迎居民参加。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="repairMessages" class="module">
+                    <!-- 报修通知内容 -->
+                </div>
+
+                <div id="paymentMessages" class="module">
+                    <!-- 缴费通知内容 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 加载状态 -->
+<div class="loading" id="loading">
+    <i class="fas fa-spinner"></i>
+    <p>加载中...</p>
+</div>
+
+<!-- 提示框 -->
+<div class="toast" id="toast"></div>
+
+<!-- 引入Axios -->
+<script src="../../libs/three/three.js"></script>
+<!-- 引入自定义JS -->
+<script src="数据库.js"></script>
+</body>
+</html>
